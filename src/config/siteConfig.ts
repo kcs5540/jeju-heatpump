@@ -6,10 +6,11 @@ export const SITE_CONFIG = {
     foundedYear: 1995,
     certification: "LG전자 공식시스템전문점",
     teamName: "히트펌프 전담사업팀",
-    // 본사 대표님 승인 후 실제 사업자등록증 정보로 교체하세요
-    ceoName: "대표자명 (사업자등록증 반영 예정)",
-    businessNumber: "000-00-00000 (사업자등록증 반영 예정)",
-    address: "제주특별자치도 제주시 (공식 사업장 주소 반영 예정)",
+    ceoName: "박혜영",
+    businessNumber: "616-81-14666",
+    ecommerceNumber: "2023-제주오라-0026",
+    address: "제주특별자치도 제주시 연삼로92",
+    email: "jj1995@hanmail.net",
   },
   manager: {
     name: "오인수",

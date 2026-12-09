@@ -32,6 +32,12 @@ export function Footer() {
                   </dt>
                   <dd className="inline">{SITE_CONFIG.company.businessNumber}</dd>
                 </div>
+                <div>
+                  <dt className="inline font-semibold text-white/90">
+                    통신판매업신고:{" "}
+                  </dt>
+                  <dd className="inline">{SITE_CONFIG.company.ecommerceNumber}</dd>
+                </div>
               </div>
               <div>
                 <dt className="inline font-semibold text-white/90">사업장 주소: </dt>
