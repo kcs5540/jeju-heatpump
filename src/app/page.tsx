@@ -6,7 +6,9 @@ import { SITE_CONFIG, type SectorKey } from "@/config/siteConfig";
 import { Header } from "@/components/Header";
 import { HeroShortsSection } from "@/components/HeroShortsSection";
 import { SectorTabsSection } from "@/components/SectorTabsSection";
+import { WhyJejuGongjoSection } from "@/components/WhyJejuGongjoSection";
 import { SavingsCalculator } from "@/components/SavingsCalculator";
+import { FaqSection } from "@/components/FaqSection";
 import { ConsultFormSection } from "@/components/ConsultFormSection";
 import { Footer } from "@/components/Footer";
 import { AiHeatpumpChat } from "@/components/AiHeatpumpChat";
@@ -36,11 +38,13 @@ export default function HomePage() {
           onSelectSector={setSelectedSector}
           onRequestConsult={(sector) => scrollToForm(sector)}
         />
+        <WhyJejuGongjoSection />
         <SavingsCalculator
           selectedSector={selectedSector}
           onSelectSector={setSelectedSector}
           onApplyCalculator={(sector, summary) => scrollToForm(sector, summary)}
         />
+        <FaqSection />
         <ConsultFormSection
           selectedSector={selectedSector}
           onSelectSector={setSelectedSector}
