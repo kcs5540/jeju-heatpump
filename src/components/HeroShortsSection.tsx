@@ -86,10 +86,10 @@ export function HeroShortsSection({
         priority
         sizes="100vw"
         aria-hidden="true"
-        className="pointer-events-none object-cover object-center opacity-25"
+        className="pointer-events-none object-cover object-center opacity-55"
       />
       <div
-        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[hsl(218,68%,11%)]/92 via-[hsl(218,68%,13%)]/80 to-[hsl(218,68%,13%)]/88"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[hsl(218,68%,10%)]/85 via-[hsl(218,68%,12%)]/65 to-[hsl(218,68%,12%)]/45"
         aria-hidden="true"
       />
       {/* Subtle ambient background glow */}
