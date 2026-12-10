@@ -24,6 +24,6 @@ export const SITE_CONFIG = {
     title: "(주)제주공조 히트펌프 전담팀 | LG전자 공식전문점 · 70% 보조금 직통 상담",
     description:
       "1995년 설립 LG전자 공식전문점 (주)제주공조 히트펌프 전담사업팀. 제주 주택용·사회복지시설·소상공인(호텔·모텔·펜션) 히트펌프 보급사업 보조금 및 무료 현장 실사 직통 상담.",
-    url: "https://jeju-heatpump.vercel.app",
+    url: "https://jeju-heatpump-vert.vercel.app",
   },
 } as const;
