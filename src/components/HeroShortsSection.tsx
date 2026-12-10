@@ -78,6 +78,20 @@ export function HeroShortsSection({
       id="top"
       className="relative overflow-hidden bg-[hsl(218,68%,13%)] text-white"
     >
+      {/* Subtle Jeju architectural background photo */}
+      <Image
+        src="/images/hero_jeju_heatpump.jpg"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        aria-hidden="true"
+        className="pointer-events-none object-cover object-center opacity-25"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[hsl(218,68%,11%)]/92 via-[hsl(218,68%,13%)]/80 to-[hsl(218,68%,13%)]/88"
+        aria-hidden="true"
+      />
       {/* Subtle ambient background glow */}
       <div
         className="pointer-events-none absolute -top-24 -right-24 h-96 w-96 rounded-full bg-[hsl(345,78%,43%,0.22)] blur-3xl"
