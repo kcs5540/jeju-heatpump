@@ -31,6 +31,14 @@ const SCALE_OPTIONS: { key: ScaleSize; label: string; kwGuide: string }[] = [
   { key: "large", label: "60평 이상 / 다객실", kwGuide: "다중·대용량 조합 검토" },
 ];
 
+const FUEL_COST_BARS = [
+  { label: "기름(등유)", cost: 170, widthPct: 100, highlight: false },
+  { label: "일반 전기보일러", cost: 153, widthPct: 90, highlight: false },
+  { label: "LPG 보일러", cost: 124, widthPct: 73, highlight: false },
+  { label: "도시가스", cost: 90, widthPct: 53, highlight: false },
+  { label: "LG 히트펌프", cost: 53, widthPct: 31, highlight: true },
+];
+
 export function SavingsCalculator({
   selectedSector,
   onSelectSector,
@@ -177,6 +185,87 @@ export function SavingsCalculator({
               <span>이 조건으로 무료 실사 요청하기</span>
               <ChevronRight className="h-4 w-4" aria-hidden="true" />
             </button>
+          </div>
+        </div>
+
+        {/* Visual Efficiency & Fuel Cost Comparison Bars */}
+        <div className="mt-8 grid gap-6 md:grid-cols-2">
+          {/* Energy Efficiency Card */}
+          <div className="rounded-3xl border border-border bg-card p-6 shadow-xs sm:p-7">
+            <p className="text-xs font-bold text-accent">EFFICIENCY COMPARISON</p>
+            <h3 className="mt-1 text-lg font-extrabold text-primary sm:text-xl">
+              에너지 효율: 기존 보일러 대비 약 3배 차이
+            </h3>
+            <p className="mt-1 text-xs text-muted-foreground">
+              전기로 열을 직접 만드는 방식이 아니라 외부 공기 열을 끌어와 효율이 높습니다.
+            </p>
+
+            <div className="mt-6 space-y-4">
+              <div>
+                <div className="flex items-center justify-between text-xs font-bold sm:text-sm">
+                  <span className="text-muted-foreground">기존 화석연료·전기 저항식 보일러</span>
+                  <span className="text-foreground">약 90%</span>
+                </div>
+                <div className="mt-2 h-4 w-full overflow-hidden rounded-full bg-muted">
+                  <div className="h-full w-[33%] rounded-full bg-slate-400" />
+                </div>
+              </div>
+
+              <div>
+                <div className="flex items-center justify-between text-xs font-bold sm:text-sm">
+                  <span className="text-primary">LG 공기열 히트펌프 (열교환식)</span>
+                  <span className="text-base font-extrabold text-accent">약 270%</span>
+                </div>
+                <div className="mt-2 h-4 w-full overflow-hidden rounded-full bg-muted">
+                  <div className="h-full w-full rounded-full bg-gradient-to-r from-[hsl(218,68%,25%)] to-accent" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          {/* 1kWh Fuel Cost Card */}
+          <div className="rounded-3xl border border-border bg-card p-6 shadow-xs sm:p-7">
+            <p className="text-xs font-bold text-accent">COST PER 1kWh</p>
+            <h3 className="mt-1 text-lg font-extrabold text-primary sm:text-xl">
+              열량 1kWh당 참고 연료비 비교
+            </h3>
+            <p className="mt-1 text-xs text-muted-foreground">
+              유지비 부담이 큰 기름·LPG·전기보일러 교체 시 절감 체감이 가장 큽니다.
+            </p>
+
+            <div className="mt-5 space-y-2.5">
+              {FUEL_COST_BARS.map((bar) => (
+                <div key={bar.label} className="grid grid-cols-12 items-center gap-2 text-xs">
+                  <span
+                    className={`col-span-4 truncate font-bold ${
+                      bar.highlight ? "text-primary" : "text-muted-foreground"
+                    }`}
+                  >
+                    {bar.label}
+                  </span>
+                  <div className="col-span-6 h-3 overflow-hidden rounded-full bg-muted">
+                    <div
+                      className={`h-full rounded-full ${
+                        bar.highlight
+                          ? "bg-gradient-to-r from-emerald-500 to-emerald-600"
+                          : "bg-slate-300"
+                      }`}
+                      style={{ width: `${bar.widthPct}%` }}
+                    />
+                  </div>
+                  <span
+                    className={`col-span-2 text-right font-extrabold ${
+                      bar.highlight ? "text-emerald-700" : "text-foreground/70"
+                    }`}
+                  >
+                    {bar.cost}원
+                  </span>
+                </div>
+              ))}
+            </div>
+            <p className="mt-3 text-[11px] text-muted-foreground">
+              ※ 표준 운전 조건 기준 참고 비교치이며, 실제 요금은 사용량·계약 종별에 따라 달라집니다.
+            </p>
           </div>
         </div>
       </div>
